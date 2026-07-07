@@ -157,6 +157,14 @@ Always `cd backend` before running backend commands. Use `uv add` to manage depe
 
 模型供应商、API key 和模型 ID 使用环境变量配置。不要提交真实密钥。
 
+如果只想让朋友使用，在 `backend/.env` 设置共享访问码：
+
+```env
+FRIEND_ACCESS_PASSWORD=your_shared_password
+```
+
+该访问码由后端校验；前端只负责收集，不能作为安全边界。
+
 ## 验证目标
 
 - 前端生产构建：`npm run build`

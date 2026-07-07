@@ -369,6 +369,16 @@ const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚�
 								<span aria-hidden="true">私</span>
 								<p><strong>关于你的资料</strong><br />仅用于生成本次分析，请避免填写姓名、证件号等无关身份信息。</p>
 							</div>
+							<label class="field access-field">
+								<span>朋友访问码 <b>*</b></span>
+								<input
+									name="access_password"
+									type="password"
+									autocomplete="current-password"
+									placeholder="请输入访问码"
+									required
+								/>
+							</label>
 							<label class="consent">
 								<input type="checkbox" name="consent" required />
 								<span>我理解命理分析仅供自我观察与娱乐参考，不替代医疗、法律或财务建议。</span>
@@ -575,6 +585,7 @@ const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚�
 		const time = String(data.get('birth_time'));
 		const timezone = String(data.get('timezone_offset'));
 		return {
+			access_password: String(data.get('access_password') ?? ''),
 			paradigm,
 			primary_axis:
 				paradigm === 'dual' ? String(data.get('primary_axis')) : paradigm === 'blind' ? 'blind' : 'ziping',
