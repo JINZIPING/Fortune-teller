@@ -1,0 +1,417 @@
+- generic [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - banner [ref=f1e3]:
+      - link "命理双镜首页" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e6]: 衡
+        - generic [ref=f1e7]:
+          - strong [ref=f1e8]: 命理双镜
+          - generic [ref=f1e9]: MINGLI ATLAS
+    - main [ref=f1e14]:
+      - region "不是一句定论， 而是一张有依据的地图。" [ref=f1e15]:
+        - generic [ref=f1e16]:
+          - paragraph [ref=f1e17]: 可审计的双范式命理分析
+          - heading "不是一句定论， 而是一张有依据的地图。" [level=1] [ref=f1e19]:
+            - text: 不是一句定论，
+            - text: 而是一张有依据的地图。
+          - paragraph [ref=f1e20]: 把出生信息、人生事件与当下问题放进同一张图里。每条判断都经过排盘校验， 并标明依据、范式与置信度。
+          - generic [ref=f1e21]:
+            - link "开始建立命盘" [ref=f1e22] [cursor=pointer]:
+              - /url: "#reading-form"
+              - generic [ref=f1e23]: 开始建立命盘
+              - generic [ref=f1e24]: →
+            - link "先了解分析方式" [ref=f1e25] [cursor=pointer]:
+              - /url: "#method"
+              - text: 先了解分析方式 ↓
+          - generic [ref=f1e26]:
+            - generic [ref=f1e27]:
+              - text: 慎
+              - text: 断
+            - paragraph [ref=f1e29]:
+              - strong [ref=f1e30]: 清楚说出“不确定”
+              - text: 不虚构概率，不替你做人生决定。
+        - generic "双范式分析示意" [ref=f1e31]:
+          - generic [ref=f1e34]:
+            - generic [ref=f1e35]:
+              - generic [ref=f1e36]: 子
+              - generic [ref=f1e37]: 丑
+              - generic [ref=f1e38]: 寅
+              - generic [ref=f1e39]: 卯
+              - generic [ref=f1e40]: 辰
+              - generic [ref=f1e41]: 巳
+              - generic [ref=f1e42]: 午
+              - generic [ref=f1e43]: 未
+              - generic [ref=f1e44]: 申
+              - generic [ref=f1e45]: 酉
+              - generic [ref=f1e46]: 戌
+              - generic [ref=f1e47]: 亥
+            - generic [ref=f1e48]:
+              - generic [ref=f1e49]: 一盘 · 双镜
+              - strong [ref=f1e50]: 命
+              - generic [ref=f1e51]: 证据可回溯
+          - generic [ref=f1e52]:
+            - generic [ref=f1e53]: "01"
+            - generic [ref=f1e54]:
+              - strong [ref=f1e55]: 子平八字
+              - generic [ref=f1e56]: 旺衰 · 格局 · 用神
+          - generic [ref=f1e57]:
+            - generic [ref=f1e58]: "02"
+            - generic [ref=f1e59]:
+              - strong [ref=f1e60]: 盲派
+              - generic [ref=f1e61]: 自然 · 位置 · 做功
+          - paragraph [ref=f1e62]: 两套方法独立推演，不混用结论
+      - region "分析标准" [ref=f1e63]:
+        - generic [ref=f1e64]:
+          - strong [ref=f1e65]: "04"
+          - generic [ref=f1e66]: 项排盘硬校验
+        - generic [ref=f1e67]:
+          - strong [ref=f1e68]: "02"
+          - generic [ref=f1e69]: 套独立分析范式
+        - generic [ref=f1e70]:
+          - strong [ref=f1e71]: 03+
+          - generic [ref=f1e72]: 个人事件反向验证
+        - generic [ref=f1e73]:
+          - strong [ref=f1e74]: "12"
+          - generic [ref=f1e75]: 分质量量表
+      - region "先校验，再推演， 最后才给建议。" [ref=f1e76]:
+        - generic [ref=f1e77]:
+          - paragraph [ref=f1e78]: 方法不是黑箱
+          - heading "先校验，再推演， 最后才给建议。" [level=2] [ref=f1e80]:
+            - text: 先校验，再推演，
+            - text: 最后才给建议。
+        - generic [ref=f1e81]:
+          - article [ref=f1e82]:
+            - text: 壹
+            - generic [ref=f1e83]: 校
+            - heading "排盘校验" [level=3] [ref=f1e84]
+            - paragraph [ref=f1e85]: 独立复算日柱、节气边界与时柱，基础数据不通过就停止分析。
+          - article [ref=f1e86]:
+            - text: 贰
+            - generic [ref=f1e87]: 析
+            - heading "范式推演" [level=3] [ref=f1e88]
+            - paragraph [ref=f1e89]: 选择子平或盲派作为主轴；双模式下，两套方法各自独立运行。
+          - article [ref=f1e90]:
+            - text: 叁
+            - generic [ref=f1e91]: 验
+            - heading "交叉验证" [level=3] [ref=f1e92]
+            - paragraph [ref=f1e93]: 用已知人生事件回测结论，明确一致、冲突和置信度。
+          - article [ref=f1e94]:
+            - text: 肆
+            - generic [ref=f1e95]: 呈
+            - heading "结构化报告" [level=3] [ref=f1e96]
+            - paragraph [ref=f1e97]: 结论附带命盘证据与质量评分，给方向，不制造确定性预言。
+      - region "从准确的信息开始。" [ref=f1e98]:
+        - generic [ref=f1e99]:
+          - generic [ref=f1e100]:
+            - paragraph [ref=f1e101]: 建立你的分析档案
+            - heading "从准确的信息开始。" [level=2] [ref=f1e103]
+          - paragraph [ref=f1e104]: 预计填写 3–5 分钟。标有 * 的字段为排盘和反向验证所必需。
+        - generic [ref=f1e105]:
+          - generic [ref=f1e106]:
+            - region "选择本次分析主轴 *" [ref=f1e107]:
+              - generic [ref=f1e108]:
+                - generic [ref=f1e109]: "01"
+                - generic [ref=f1e110]:
+                  - heading "选择本次分析主轴 *" [level=3] [ref=f1e111]
+                  - paragraph [ref=f1e112]: 不确定时建议从子平开始；两派对照会分别推演，不混合判断。
+              - generic [ref=f1e113]:
+                - generic [ref=f1e114] [cursor=pointer]:
+                  - radio "子平 推荐入门 以日主为中心 看旺衰、格局、调候与用神，适合系统理解整体结构。" [checked]
+                  - generic [ref=f1e115]:
+                    - generic [ref=f1e116]:
+                      - generic [ref=f1e117]: 子平
+                      - emphasis [ref=f1e118]: 推荐入门
+                    - strong [ref=f1e119]: 以日主为中心
+                    - generic [ref=f1e120]: 看旺衰、格局、调候与用神，适合系统理解整体结构。
+                    - generic [ref=f1e121]: ✓
+                - generic [ref=f1e122] [cursor=pointer]:
+                  - radio "盲派 以自然与做功为纲 看季节温度、家里家外和命局表达，强调位置与作用。"
+                  - generic [ref=f1e123]:
+                    - generic [ref=f1e125]: 盲派
+                    - strong [ref=f1e126]: 以自然与做功为纲
+                    - generic [ref=f1e127]: 看季节温度、家里家外和命局表达，强调位置与作用。
+                - generic [ref=f1e128] [cursor=pointer]:
+                  - radio "双镜 深度对照 两派独立推演 保留一致与分歧，并以你指定的主轴决定最终位置。"
+                  - generic [ref=f1e129]:
+                    - generic [ref=f1e130]:
+                      - generic [ref=f1e131]: 双镜
+                      - emphasis [ref=f1e132]: 深度对照
+                    - strong [ref=f1e133]: 两派独立推演
+                    - generic [ref=f1e134]: 保留一致与分歧，并以你指定的主轴决定最终位置。
+            - region "出生信息 *" [ref=f1e135]:
+              - generic [ref=f1e136]:
+                - generic [ref=f1e137]: "02"
+                - generic [ref=f1e138]:
+                  - heading "出生信息 *" [level=3] [ref=f1e139]
+                  - paragraph [ref=f1e140]: 时间请按出生地当地钟表时间填写；地点用于校准时区与真太阳时。
+              - generic [ref=f1e141]:
+                - generic [ref=f1e142]:
+                  - generic [ref=f1e143]: 性别 *
+                  - combobox "性别 *" [ref=f1e144]:
+                    - option "请选择"
+                    - option "女" [selected]
+                    - option "男"
+                - generic [ref=f1e145]:
+                  - generic [ref=f1e146]: 公历出生日期 *
+                  - textbox "公历出生日期 *" [ref=f1e147]: 1990-01-01
+                - generic [ref=f1e148]:
+                  - generic [ref=f1e149]: 出生时间 *
+                  - textbox "出生时间 *" [ref=f1e150]: 12:30
+                - generic [ref=f1e151]:
+                  - generic [ref=f1e152]: 出生地时区 *
+                  - combobox "出生地时区 *" [ref=f1e153]:
+                    - option "请选择 UTC 时差"
+                    - option "UTC−08:00"
+                    - option "UTC−05:00"
+                    - option "UTC+00:00"
+                    - option "UTC+01:00"
+                    - option "UTC+05:30"
+                    - option "UTC+07:00"
+                    - option "UTC+08:00" [selected]
+                    - option "UTC+09:00"
+                    - option "UTC+10:00"
+                - generic [ref=f1e154]:
+                  - generic [ref=f1e155]: 出生城市 / 国家 *
+                  - textbox "出生城市 / 国家 *" [ref=f1e156]:
+                    - /placeholder: 例如：新加坡，或 中国 · 杭州
+                    - text: 新加坡
+                - generic [ref=f1e157]:
+                  - generic [ref=f1e158]: 真太阳时状态 *
+                  - combobox "真太阳时状态 *" [ref=f1e159]:
+                    - option "请选择"
+                    - option "未校正" [selected]
+                    - option "已校正"
+                    - option "不确定"
+              - paragraph [ref=f1e160]:
+                - generic [ref=f1e161]: i
+                - text: 如果出生时间不确定，当前完整分析无法可靠验算时柱。请先确认到分钟级时间。
+            - region "已知人生事件 *" [ref=f1e162]:
+              - generic [ref=f1e163]:
+                - generic [ref=f1e164]: "03"
+                - generic [ref=f1e165]:
+                  - heading "已知人生事件 *" [level=3] [ref=f1e166]
+                  - paragraph [ref=f1e167]: 至少 3 条、横跨 2 个类别，用于反向验证命盘与判断，不会作为预测依据。
+              - generic [ref=f1e168]:
+                - generic [ref=f1e169]:
+                  - generic [ref=f1e170]: "01"
+                  - generic [ref=f1e171]:
+                    - generic [ref=f1e172]: 年份
+                    - spinbutton "年份" [ref=f1e173]: "2012"
+                  - generic [ref=f1e174]:
+                    - generic [ref=f1e175]: 类别
+                    - combobox "类别" [ref=f1e176]:
+                      - option "事件类别"
+                      - option "事业"
+                      - option "感情"
+                      - option "健康"
+                      - option "学业" [selected]
+                      - option "家庭"
+                      - option "财务"
+                      - option "迁居"
+                      - option "其他"
+                  - generic [ref=f1e177]:
+                    - generic [ref=f1e178]: 事件简述
+                    - textbox "事件简述" [ref=f1e179]:
+                      - /placeholder: 简述一件影响明显的事
+                      - text: 完成大学学业
+                  - button "删除此事件" [ref=f1e180] [cursor=pointer]: ×
+                - generic [ref=f1e181]:
+                  - generic [ref=f1e182]: "02"
+                  - generic [ref=f1e183]:
+                    - generic [ref=f1e184]: 年份
+                    - spinbutton "年份" [ref=f1e185]: "2018"
+                  - generic [ref=f1e186]:
+                    - generic [ref=f1e187]: 类别
+                    - combobox "类别" [ref=f1e188]:
+                      - option "事件类别"
+                      - option "事业" [selected]
+                      - option "感情"
+                      - option "健康"
+                      - option "学业"
+                      - option "家庭"
+                      - option "财务"
+                      - option "迁居"
+                      - option "其他"
+                  - generic [ref=f1e189]:
+                    - generic [ref=f1e190]: 事件简述
+                    - textbox "事件简述" [ref=f1e191]:
+                      - /placeholder: 简述一件影响明显的事
+                      - text: 转换行业
+                  - button "删除此事件" [ref=f1e192] [cursor=pointer]: ×
+                - generic [ref=f1e193]:
+                  - generic [ref=f1e194]: "03"
+                  - generic [ref=f1e195]:
+                    - generic [ref=f1e196]: 年份
+                    - spinbutton "年份" [ref=f1e197]: "2022"
+                  - generic [ref=f1e198]:
+                    - generic [ref=f1e199]: 类别
+                    - combobox "类别" [ref=f1e200]:
+                      - option "事件类别"
+                      - option "事业"
+                      - option "感情"
+                      - option "健康"
+                      - option "学业"
+                      - option "家庭" [selected]
+                      - option "财务"
+                      - option "迁居"
+                      - option "其他"
+                  - generic [ref=f1e201]:
+                    - generic [ref=f1e202]: 事件简述
+                    - textbox "事件简述" [ref=f1e203]:
+                      - /placeholder: 简述一件影响明显的事
+                      - text: 迁居新城市
+                  - button "删除此事件" [ref=f1e204] [cursor=pointer]: ×
+                - generic [ref=f1e325]:
+                  - text: "04"
+                  - generic [ref=f1e326]:
+                    - text: 年份
+                    - spinbutton "年份" [ref=f1e327]
+                  - generic [ref=f1e328]:
+                    - text: 类别
+                    - combobox "类别" [ref=f1e329]:
+                      - option "事件类别" [selected]
+                      - option "事业"
+                      - option "感情"
+                      - option "健康"
+                      - option "学业"
+                      - option "家庭"
+                      - option "财务"
+                      - option "迁居"
+                      - option "其他"
+                  - generic [ref=f1e330]:
+                    - text: 事件简述
+                    - textbox "事件简述" [ref=f1e331]:
+                      - /placeholder: 简述一件影响明显的事
+                  - button "删除此事件" [ref=f1e332]: ×
+              - generic [ref=f1e205]:
+                - button "＋ 添加另一条事件" [ref=f1e206] [cursor=pointer]
+                - generic [ref=f1e207]: 当前 4 条 · 需跨至少 2 类
+            - region "你最想了解什么？ *" [ref=f1e208]:
+              - generic [ref=f1e209]:
+                - generic [ref=f1e210]: "04"
+                - generic [ref=f1e211]:
+                  - heading "你最想了解什么？ *" [level=3] [ref=f1e212]
+                  - paragraph [ref=f1e213]: 本次请选择 1–3 个方向。聚焦的问题越明确，报告越有针对性。
+              - generic [ref=f1e214]:
+                - generic [ref=f1e215] [cursor=pointer]:
+                  - checkbox "事业" [checked]
+                  - generic [ref=f1e216]:
+                    - text: 事业
+                    - generic [ref=f1e315]: ✓
+                - generic [ref=f1e217] [cursor=pointer]:
+                  - checkbox "财运" [checked]
+                  - generic [ref=f1e218]:
+                    - text: 财运
+                    - generic [ref=f1e316]: ✓
+                - generic [ref=f1e219] [cursor=pointer]:
+                  - checkbox "婚姻感情" [checked]
+                  - generic [ref=f1e220]:
+                    - text: 婚姻感情
+                    - generic [ref=f1e333]: ✓
+                - generic [ref=f1e221] [cursor=pointer]:
+                  - checkbox "子女" [active]
+                  - generic [ref=f1e222]: 子女
+                - generic [ref=f1e223] [cursor=pointer]:
+                  - checkbox "健康"
+                  - generic [ref=f1e224]: 健康
+                - generic [ref=f1e225] [cursor=pointer]:
+                  - checkbox "学业"
+                  - generic [ref=f1e226]: 学业
+                - generic [ref=f1e227] [cursor=pointer]:
+                  - checkbox "性格"
+                  - generic [ref=f1e228]: 性格
+                - generic [ref=f1e229] [cursor=pointer]:
+                  - checkbox "家庭"
+                  - generic [ref=f1e230]: 家庭
+                - generic [ref=f1e231] [cursor=pointer]:
+                  - checkbox "灾劫"
+                  - generic [ref=f1e232]: 灾劫
+                - generic [ref=f1e233] [cursor=pointer]:
+                  - checkbox "官非"
+                  - generic [ref=f1e234]: 官非
+                - generic [ref=f1e235] [cursor=pointer]:
+                  - checkbox "贵人"
+                  - generic [ref=f1e236]: 贵人
+                - generic [ref=f1e237] [cursor=pointer]:
+                  - checkbox "运势节奏"
+                  - generic [ref=f1e238]: 运势节奏
+              - generic [ref=f1e239]:
+                - generic [ref=f1e240]: 已选 3 / 3
+                - alert [ref=f1e334]: 最多选择 3 个方向
+              - generic [ref=f1e241]:
+                - generic [ref=f1e242]: 具体问题 / 纠结 选填
+                - textbox "具体问题 / 纠结 选填 0 / 500" [ref=f1e243]:
+                  - /placeholder: 例如：我正在考虑转换职业方向，想了解未来两年的事业节奏与需要留意的风险。
+                - emphasis [ref=f1e244]: 0 / 500
+              - group "分析深度 *" [ref=f1e245]:
+                - generic [ref=f1e246]: 分析深度 *
+                - generic [ref=f1e247] [cursor=pointer]:
+                  - radio "轻问 聚焦所选方向，适合解决当前问题" [checked]
+                  - generic [ref=f1e248]:
+                    - strong [ref=f1e249]: 轻问
+                    - generic [ref=f1e250]: 聚焦所选方向，适合解决当前问题
+                - generic [ref=f1e251] [cursor=pointer]:
+                  - radio "建档 完整排盘与十二类分析，适合长期参考"
+                  - generic [ref=f1e252]:
+                    - strong [ref=f1e253]: 建档
+                    - generic [ref=f1e254]: 完整排盘与十二类分析，适合长期参考
+          - complementary [ref=f1e255]:
+            - generic [ref=f1e256]:
+              - paragraph [ref=f1e257]: 提交前检查
+              - heading "信息完整度" [level=3] [ref=f1e258]
+              - paragraph [ref=f1e261]:
+                - strong [ref=f1e262]: 75%
+                - text: 已完成
+              - list [ref=f1e263]:
+                - listitem [ref=f1e264]:
+                  - generic [ref=f1e265]: ✓
+                  - text: 分析主轴
+                - listitem [ref=f1e266]:
+                  - generic [ref=f1e267]: ✓
+                  - text: 出生信息
+                - listitem [ref=f1e268]:
+                  - generic [ref=f1e269]: ✓
+                  - text: 3 条跨类事件
+                - listitem [ref=f1e270]:
+                  - generic [ref=f1e271]: ✓
+                  - text: 关注方向
+              - generic [ref=f1e272]:
+                - generic [ref=f1e273]: 私
+                - paragraph [ref=f1e274]:
+                  - strong [ref=f1e275]: 关于你的资料
+                  - text: 仅用于生成本次分析，请避免填写姓名、证件号等无关身份信息。
+              - generic [ref=f1e276] [cursor=pointer]:
+                - checkbox "我理解命理分析仅供自我观察与娱乐参考，不替代医疗、法律或财务建议。" [checked] [ref=f1e277]
+                - generic [ref=f1e278]: 我理解命理分析仅供自我观察与娱乐参考，不替代医疗、法律或财务建议。
+              - button "提交并生成分析" [ref=f1e279] [cursor=pointer]:
+                - generic [ref=f1e280]: 提交并生成分析
+                - generic [ref=f1e281]: →
+              - paragraph [ref=f1e282]: 提交后会先进行数据和排盘校验
+      - generic [ref=f1e318]:
+        - generic [ref=f1e319]: "!"
+        - paragraph [ref=f1e320]: 暂时无法完成
+        - heading "有些信息需要处理。" [level=2] [ref=f1e322]
+        - paragraph [ref=f1e323]: 服务暂时无法生成本次分析，请检查信息后重试。
+        - button "返回修改" [ref=f1e324] [cursor=pointer]
+    - contentinfo [ref=f1e283]:
+      - link "命理双镜 MINGLI ATLAS" [ref=f1e284] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e286]: 衡
+        - generic [ref=f1e287]:
+          - strong [ref=f1e288]: 命理双镜
+          - generic [ref=f1e289]: MINGLI ATLAS
+      - paragraph [ref=f1e290]: 命理是观察自己的另一种语言，不是替你做决定的答案。
+      - generic [ref=f1e291]: 方法版本 v1.0 · 2026
+  - generic [ref=f1e294]:
+    - button "Menu" [ref=f1e295]:
+      - img [ref=f1e297]
+      - generic: Menu
+    - button "Inspect" [ref=f1e301]:
+      - img [ref=f1e303]
+      - generic: Inspect
+    - button "Audit" [ref=f1e305]:
+      - img [ref=f1e307]
+      - generic: Audit
+    - button "Settings" [ref=f1e310]:
+      - img [ref=f1e312]
+      - generic: Settings

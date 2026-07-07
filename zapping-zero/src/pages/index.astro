@@ -1,0 +1,2597 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? '').replace(/\/$/, '');
+const currentYear = new Date().getFullYear();
+
+const topics = [
+	['career', '事业'],
+	['wealth', '财运'],
+	['relationship', '婚姻感情'],
+	['children', '子女'],
+	['health', '健康'],
+	['education', '学业'],
+	['personality', '性格'],
+	['family', '家庭'],
+	['risk', '灾劫'],
+	['legal', '官非'],
+	['benefactors', '贵人'],
+	['timing', '运势节奏'],
+];
+
+const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚姻感情', '财运', '其他'];
+---
+
+<Layout>
+	<div class="page-shell">
+		<header class="site-header">
+			<a class="brand" href="/" aria-label="命理双镜首页">
+				<span class="brand-mark" aria-hidden="true">
+					<span>衡</span>
+				</span>
+				<span class="brand-copy">
+					<strong>命理双镜</strong>
+					<small>MINGLI ATLAS</small>
+				</span>
+			</a>
+			<nav aria-label="主导航">
+				<a href="#method">方法</a>
+				<a href="#reading-form">开始分析</a>
+			</nav>
+			<a class="header-cta" href="#reading-form">建立命盘 <span aria-hidden="true">↘</span></a>
+		</header>
+
+		<main>
+			<section class="hero" aria-labelledby="hero-title">
+				<div class="hero-copy">
+					<p class="eyebrow"><span></span> 可审计的双范式命理分析</p>
+					<h1 id="hero-title">不是一句定论，<br />而是一张<span>有依据的地图。</span></h1>
+					<p class="hero-lede">
+						把命主信息、已知人生事件与当下问题放进同一张图里。每条判断都经过排盘校验，
+						并标明依据、范式与置信度。
+					</p>
+					<div class="hero-actions">
+						<a class="primary-button" href="#reading-form">
+							<span>开始建立命盘</span>
+							<span aria-hidden="true">→</span>
+						</a>
+						<a class="text-link" href="#method">先了解分析方式 <span aria-hidden="true">↓</span></a>
+					</div>
+					<div class="trust-note">
+						<span class="seal" aria-hidden="true">慎<br />断</span>
+						<p><strong>清楚说出“不确定”</strong><br />不虚构概率，不替你做人生决定。</p>
+					</div>
+				</div>
+
+				<div class="hero-visual" aria-label="双范式分析示意">
+					<div class="orbit orbit-one"></div>
+					<div class="orbit orbit-two"></div>
+					<div class="celestial-disc">
+						<div class="disc-characters" aria-hidden="true">
+							<span>子</span><span>丑</span><span>寅</span><span>卯</span>
+							<span>辰</span><span>巳</span><span>午</span><span>未</span>
+							<span>申</span><span>酉</span><span>戌</span><span>亥</span>
+						</div>
+						<div class="disc-center">
+							<small>一盘 · 双镜</small>
+							<strong>命</strong>
+							<span>证据可回溯</span>
+						</div>
+					</div>
+					<div class="floating-card card-ziping">
+						<span class="card-index">01</span>
+						<div>
+							<strong>子平八字</strong>
+							<small>旺衰 · 格局 · 用神</small>
+						</div>
+					</div>
+					<div class="floating-card card-blind">
+						<span class="card-index">02</span>
+						<div>
+							<strong>盲派</strong>
+							<small>自然 · 位置 · 做功</small>
+						</div>
+					</div>
+					<p class="visual-caption">两套方法独立推演，不混用结论</p>
+				</div>
+			</section>
+
+			<section class="metrics" aria-label="分析标准">
+				<div><strong>04</strong><span>项排盘硬校验</span></div>
+				<div><strong>02</strong><span>套独立分析范式</span></div>
+				<div><strong>03+</strong><span>个人事件反向验证</span></div>
+				<div><strong>12</strong><span>分质量量表</span></div>
+			</section>
+
+			<section class="method-section" id="method" aria-labelledby="method-title">
+				<div class="section-heading">
+					<p class="eyebrow"><span></span> 方法不是黑箱</p>
+					<h2 id="method-title">先校验，再推演，<br />最后才给建议。</h2>
+				</div>
+				<div class="method-steps">
+					<article>
+						<span class="step-number">壹</span>
+						<div class="step-icon" aria-hidden="true">校</div>
+						<h3>排盘校验</h3>
+						<p>独立复算日柱、节气边界与时柱，基础数据不通过就停止分析。</p>
+					</article>
+					<article>
+						<span class="step-number">贰</span>
+						<div class="step-icon" aria-hidden="true">析</div>
+						<h3>范式推演</h3>
+						<p>选择子平或盲派作为主轴；双模式下，两套方法各自独立运行。</p>
+					</article>
+					<article>
+						<span class="step-number">叁</span>
+						<div class="step-icon" aria-hidden="true">验</div>
+						<h3>交叉验证</h3>
+						<p>用已知人生事件回测结论，明确一致、冲突和置信度。</p>
+					</article>
+					<article>
+						<span class="step-number">肆</span>
+						<div class="step-icon" aria-hidden="true">呈</div>
+						<h3>结构化报告</h3>
+						<p>结论附带命盘证据与质量评分，给方向，不制造确定性预言。</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="reading-section" id="reading-form" aria-labelledby="form-title">
+				<div class="form-intro">
+					<div>
+						<p class="eyebrow light"><span></span> 建立你的分析档案</p>
+						<h2 id="form-title">从准确的信息开始。</h2>
+					</div>
+					<p>预计填写 3–5 分钟。标有 <b>*</b> 的字段为排盘和反向验证所必需。</p>
+				</div>
+
+				<form class="reading-form" data-endpoint={`${apiBase}/api/readings`} novalidate>
+					<div class="form-main">
+						<section class="form-block" aria-labelledby="paradigm-heading">
+							<div class="block-heading">
+								<span>01</span>
+								<div>
+									<h3 id="paradigm-heading">本次主轴 <b>*</b></h3>
+									<p>不确定就选子平；想对照时选择“两派各跑一遍”，两派分别推演，不混合判断。</p>
+								</div>
+							</div>
+							<div class="paradigm-grid">
+								<label class="choice-card">
+									<input type="radio" name="paradigm" value="ziping" checked />
+									<span class="choice-content">
+										<span class="choice-top"><i>子平</i><em>推荐入门</em></span>
+										<strong>以日主为中心</strong>
+										<small>看旺衰、格局、调候与用神，适合系统理解整体结构。</small>
+										<span class="choice-check" aria-hidden="true">✓</span>
+									</span>
+								</label>
+								<label class="choice-card">
+									<input type="radio" name="paradigm" value="blind" />
+									<span class="choice-content">
+										<span class="choice-top"><i>盲派</i></span>
+										<strong>以自然与做功为纲</strong>
+										<small>看季节温度、家里家外和命局表达，强调位置与作用。</small>
+										<span class="choice-check" aria-hidden="true">✓</span>
+									</span>
+								</label>
+								<label class="choice-card">
+									<input type="radio" name="paradigm" value="dual" />
+									<span class="choice-content">
+										<span class="choice-top"><i>两派各跑一遍</i><em>深度对照</em></span>
+										<strong>两派独立推演</strong>
+										<small>保留一致与分歧，并以你指定的主轴决定最终位置。</small>
+										<span class="choice-check" aria-hidden="true">✓</span>
+									</span>
+								</label>
+							</div>
+							<div class="dual-primary" hidden>
+								<span>两派各跑一遍的最终主轴</span>
+								<label><input type="radio" name="primary_axis" value="ziping" checked /> 子平</label>
+								<label><input type="radio" name="primary_axis" value="blind" /> 盲派</label>
+							</div>
+						</section>
+
+						<section class="form-block" aria-labelledby="birth-heading">
+							<div class="block-heading">
+								<span>02</span>
+								<div>
+									<h3 id="birth-heading">命主信息 <b>*</b></h3>
+									<p>出生时辰请按出生地当地钟表时间填写；出生城市用于校准时区与真太阳时。</p>
+								</div>
+							</div>
+							<div class="field-grid">
+								<label class="field">
+									<span>性别 <b>*</b></span>
+									<select name="gender" required>
+										<option value="">请选择</option>
+										<option value="female">女</option>
+										<option value="male">男</option>
+									</select>
+								</label>
+								<label class="field">
+									<span>公历出生日期 <b>*</b></span>
+									<input name="birth_date" type="date" required />
+								</label>
+								<label class="field">
+									<span>出生时辰（24 小时制） <b>*</b></span>
+									<input name="birth_time" type="time" required />
+								</label>
+								<label class="field">
+									<span>当前年龄 <b>*</b></span>
+									<input name="current_age" type="number" min="0" max="130" inputmode="numeric" required />
+								</label>
+								<label class="field">
+									<span>出生地时区 <b>*</b></span>
+									<select name="timezone_offset" required>
+										<option value="">请选择 UTC 时差</option>
+										<option value="-08:00">UTC−08:00</option>
+										<option value="-05:00">UTC−05:00</option>
+										<option value="+00:00">UTC+00:00</option>
+										<option value="+01:00">UTC+01:00</option>
+										<option value="+05:30">UTC+05:30</option>
+										<option value="+07:00">UTC+07:00</option>
+										<option value="+08:00">UTC+08:00</option>
+										<option value="+09:00">UTC+09:00</option>
+										<option value="+10:00">UTC+10:00</option>
+									</select>
+								</label>
+								<label class="field field-wide">
+									<span>出生城市 <b>*</b></span>
+									<input
+										name="birthplace"
+										type="text"
+										placeholder="例如：新加坡，或 中国 · 杭州"
+										autocomplete="address-level2"
+										required
+									/>
+								</label>
+								<label class="field">
+									<span>是否已校正真太阳时 <b>*</b></span>
+									<select name="solar_time_status" required>
+										<option value="">请选择</option>
+										<option value="uncorrected">未校正</option>
+										<option value="corrected">已校正</option>
+										<option value="uncertain">不确定</option>
+									</select>
+								</label>
+							</div>
+							<p class="field-note">
+								<span aria-hidden="true">i</span>
+								如果出生时辰不详，当前完整分析无法可靠验算时柱。MVP 阶段请先确认到分钟级时间。
+							</p>
+						</section>
+
+						<section class="form-block" aria-labelledby="events-heading">
+							<div class="block-heading">
+								<span>03</span>
+								<div>
+									<h3 id="events-heading">已知人生事件 <b>*</b></h3>
+									<p>至少 3 条、横跨 2 个类别，用于反向验证命盘与判断，不会作为预测依据。</p>
+								</div>
+							</div>
+							<div class="events-list">
+								{[1, 2, 3].map((eventNumber) => (
+									<div class="event-row">
+										<span class="event-number">{String(eventNumber).padStart(2, '0')}</span>
+										<label>
+											<span class="sr-only">年份</span>
+											<input
+												class="event-year"
+												type="number"
+												min="1900"
+												max={currentYear}
+												placeholder="年份"
+												required
+											/>
+										</label>
+										<label>
+											<span class="sr-only">类别</span>
+											<select class="event-category" required>
+												<option value="">事件类别</option>
+												{eventCategories.map((category) => <option value={category}>{category}</option>)}
+											</select>
+										</label>
+										<label class="event-description">
+											<span class="sr-only">事件简述</span>
+											<input
+												type="text"
+												placeholder="简述一件影响明显的事"
+												maxlength="120"
+												required
+											/>
+										</label>
+										<button class="remove-event" type="button" aria-label="删除此事件" disabled>×</button>
+									</div>
+								))}
+							</div>
+							<div class="event-actions">
+								<button class="add-event" type="button"><span>＋</span> 添加另一条事件</button>
+								<span class="event-requirement">当前 <b>3</b> 条 · 需跨至少 2 类</span>
+							</div>
+						</section>
+
+						<section class="form-block" aria-labelledby="topics-heading">
+							<div class="block-heading">
+								<span>04</span>
+								<div>
+									<h3 id="topics-heading">本次想问的方向 <b>*</b></h3>
+									<p>从十二类里选 1–3 个。聚焦的问题越明确，报告越有针对性。</p>
+								</div>
+							</div>
+							<div class="topic-grid">
+								{topics.map(([value, label]) => (
+									<label class="topic-chip">
+										<input type="checkbox" name="topics" value={value} />
+										<span>{label}<i aria-hidden="true">✓</i></span>
+									</label>
+								))}
+							</div>
+							<div class="topic-meta">
+								<span class="topic-count">已选 <b>0</b> / 3</span>
+								<span class="topic-error" role="alert"></span>
+							</div>
+							<label class="field question-field">
+								<span>具体问题 / 纠结 <small>选填</small></span>
+								<textarea
+									name="question"
+									rows="4"
+									maxlength="500"
+									placeholder="例如：我正在考虑转换职业方向，想了解未来两年的事业节奏与需要留意的风险。"></textarea>
+								<em><b>0</b> / 500</em>
+							</label>
+							<fieldset class="depth-field">
+								<legend>希望的分析深度 <b>*</b></legend>
+								<label>
+									<input type="radio" name="depth" value="focused" checked />
+									<span><strong>轻问</strong><small>只答选的 1–3 个方向，适合 1–2 轮对话</small></span>
+								</label>
+								<label>
+									<input type="radio" name="depth" value="full" />
+									<span><strong>建档</strong><small>完整排盘 + 全 12 类分析，可后续叠流年流月</small></span>
+								</label>
+							</fieldset>
+						</section>
+					</div>
+
+					<aside class="form-aside">
+						<div class="aside-card">
+							<p class="aside-kicker">提交前检查</p>
+							<h3>信息完整度</h3>
+							<div class="progress-track"><span></span></div>
+							<p class="progress-copy"><strong>0%</strong> 已完成</p>
+							<ul class="checklist">
+								<li data-check="paradigm"><span>✓</span> 本次主轴</li>
+								<li data-check="birth"><span>✓</span> 命主信息</li>
+								<li data-check="events"><span>✓</span> 3 条跨类事件</li>
+								<li data-check="topics"><span>✓</span> 关注方向</li>
+							</ul>
+							<div class="privacy-note">
+								<span aria-hidden="true">私</span>
+								<p><strong>关于你的资料</strong><br />仅用于生成本次分析，请避免填写姓名、证件号等无关身份信息。</p>
+							</div>
+							<label class="consent">
+								<input type="checkbox" name="consent" required />
+								<span>我理解命理分析仅供自我观察与娱乐参考，不替代医疗、法律或财务建议。</span>
+							</label>
+							<button class="submit-button" type="submit">
+								<span class="submit-label">提交并生成分析</span>
+								<span class="submit-icon" aria-hidden="true">→</span>
+							</button>
+							<p class="submit-hint">提交后会先进行数据和排盘校验</p>
+						</div>
+					</aside>
+				</form>
+			</section>
+
+			<section class="result-section" aria-live="polite" hidden>
+				<div class="result-state result-loading" hidden>
+					<div class="loading-disc" aria-hidden="true"><span>命</span></div>
+					<p class="eyebrow"><span></span> 正在建立命盘</p>
+					<h2>先校验，再推演。</h2>
+					<p class="loading-message">正在核对输入信息…</p>
+					<div class="loading-steps">
+						<span class="active">输入区校验</span><span>排盘计算</span><span>范式推演</span><span>质量控制</span>
+					</div>
+				</div>
+				<div class="result-state result-error" hidden>
+					<span class="result-symbol" aria-hidden="true">!</span>
+					<p class="eyebrow"><span></span> 暂时无法完成</p>
+					<h2>有些信息需要处理。</h2>
+					<p class="error-summary"></p>
+					<ul class="error-list"></ul>
+					<button class="back-to-form" type="button">返回修改</button>
+				</div>
+				<div class="result-report" hidden>
+					<div class="report-header">
+						<div>
+							<p class="eyebrow light"><span></span> 分析已完成</p>
+							<h2>你的命理分析图谱</h2>
+						</div>
+						<span class="report-status">已通过质量控制</span>
+					</div>
+					<div class="report-summary"></div>
+					<div class="report-findings"></div>
+					<div class="report-advice"></div>
+					<details class="raw-response">
+						<summary>查看完整结构化数据</summary>
+						<pre></pre>
+					</details>
+					<button class="new-reading" type="button">建立新的分析</button>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<a class="brand footer-brand" href="/">
+				<span class="brand-mark" aria-hidden="true"><span>衡</span></span>
+				<span class="brand-copy"><strong>命理双镜</strong><small>MINGLI ATLAS</small></span>
+			</a>
+			<p>命理是观察自己的另一种语言，不是替你做决定的答案。</p>
+			<span>方法版本 v1.0 · {currentYear}</span>
+		</footer>
+	</div>
+</Layout>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('.reading-form');
+	const dualPrimary = document.querySelector<HTMLElement>('.dual-primary');
+	const eventsList = document.querySelector<HTMLElement>('.events-list');
+	const addEventButton = document.querySelector<HTMLButtonElement>('.add-event');
+	const eventRequirement = document.querySelector<HTMLElement>('.event-requirement');
+	const topicInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="topics"]')];
+	const topicCount = document.querySelector<HTMLElement>('.topic-count b');
+	const topicError = document.querySelector<HTMLElement>('.topic-error');
+	const textarea = document.querySelector<HTMLTextAreaElement>('textarea[name="question"]');
+	const textareaCount = document.querySelector<HTMLElement>('.question-field em b');
+	const resultSection = document.querySelector<HTMLElement>('.result-section');
+	const loadingState = document.querySelector<HTMLElement>('.result-loading');
+	const errorState = document.querySelector<HTMLElement>('.result-error');
+	const reportState = document.querySelector<HTMLElement>('.result-report');
+
+	const categoryOptions = ['事业', '感情', '健康', '学业', '家庭', '婚姻感情', '财运', '其他'];
+
+	const escapeHtml = (value: unknown) =>
+		String(value ?? '')
+			.replaceAll('&', '&amp;')
+			.replaceAll('<', '&lt;')
+			.replaceAll('>', '&gt;')
+			.replaceAll('"', '&quot;')
+			.replaceAll("'", '&#039;');
+
+	function updateParadigm() {
+		const paradigm = form?.querySelector<HTMLInputElement>('input[name="paradigm"]:checked')?.value;
+		if (dualPrimary) dualPrimary.hidden = paradigm !== 'dual';
+		updateProgress();
+	}
+
+	function eventRows() {
+		return [...document.querySelectorAll<HTMLElement>('.event-row')];
+	}
+
+	function updateEvents() {
+		const rows = eventRows();
+		rows.forEach((row, index) => {
+			const number = row.querySelector<HTMLElement>('.event-number');
+			const remove = row.querySelector<HTMLButtonElement>('.remove-event');
+			if (number) number.textContent = String(index + 1).padStart(2, '0');
+			if (remove) remove.disabled = rows.length <= 3;
+		});
+		if (eventRequirement) {
+			eventRequirement.innerHTML = `当前 <b>${rows.length}</b> 条 · 需跨至少 2 类`;
+		}
+		updateProgress();
+	}
+
+	function createEventRow() {
+		const row = document.createElement('div');
+		row.className = 'event-row';
+		row.innerHTML = `
+			<span class="event-number">00</span>
+			<label><span class="sr-only">年份</span><input class="event-year" type="number" min="1900" max="${new Date().getFullYear()}" placeholder="年份" required /></label>
+			<label><span class="sr-only">类别</span><select class="event-category" required><option value="">事件类别</option>${categoryOptions.map((category) => `<option value="${category}">${category}</option>`).join('')}</select></label>
+			<label class="event-description"><span class="sr-only">事件简述</span><input type="text" placeholder="简述一件影响明显的事" maxlength="120" required /></label>
+			<button class="remove-event" type="button" aria-label="删除此事件">×</button>
+		`;
+		return row;
+	}
+
+	function selectedTopics() {
+		return topicInputs.filter((input) => input.checked);
+	}
+
+	function updateTopics(changed?: HTMLInputElement) {
+		const selected = selectedTopics();
+		if (selected.length > 3 && changed) {
+			changed.checked = false;
+			if (topicError) topicError.textContent = '最多选择 3 个方向';
+		} else if (topicError) {
+			topicError.textContent = '';
+		}
+		if (topicCount) topicCount.textContent = String(selectedTopics().length);
+		updateProgress();
+	}
+
+	function getEvents() {
+		return eventRows().map((row) => ({
+			year: Number(row.querySelector<HTMLInputElement>('.event-year')?.value),
+			category: row.querySelector<HTMLSelectElement>('.event-category')?.value ?? '',
+			description: row.querySelector<HTMLInputElement>('.event-description input')?.value.trim() ?? '',
+		}));
+	}
+
+	function checks() {
+		if (!form) return { paradigm: false, birth: false, events: false, topics: false };
+		const events = getEvents();
+		const categories = new Set(events.map((event) => event.category).filter(Boolean));
+		return {
+			paradigm: Boolean(form.querySelector('input[name="paradigm"]:checked')),
+			birth: ['gender', 'birth_date', 'birth_time', 'current_age', 'timezone_offset', 'birthplace', 'solar_time_status'].every(
+				(name) => Boolean(form.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`)?.value),
+			),
+			events:
+				events.length >= 3 &&
+				events.every((event) => event.year && event.category && event.description) &&
+				categories.size >= 2,
+			topics: selectedTopics().length >= 1 && selectedTopics().length <= 3,
+		};
+	}
+
+	function updateProgress() {
+		const state = checks();
+		const completed = Object.values(state).filter(Boolean).length;
+		const percentage = Math.round((completed / Object.keys(state).length) * 100);
+		document.querySelectorAll<HTMLElement>('[data-check]').forEach((item) => {
+			item.classList.toggle('done', state[item.dataset.check as keyof typeof state]);
+		});
+		const bar = document.querySelector<HTMLElement>('.progress-track span');
+		const copy = document.querySelector<HTMLElement>('.progress-copy strong');
+		if (bar) bar.style.width = `${percentage}%`;
+		if (copy) copy.textContent = `${percentage}%`;
+	}
+
+	function validateForm() {
+		if (!form) return false;
+		const state = checks();
+		if (selectedTopics().length === 0 && topicError) topicError.textContent = '请至少选择 1 个方向';
+		const categories = new Set(getEvents().map((event) => event.category).filter(Boolean));
+		if (getEvents().every((event) => event.year && event.category && event.description) && categories.size < 2) {
+			eventRequirement?.classList.add('invalid');
+			eventRequirement?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+			return false;
+		}
+		eventRequirement?.classList.remove('invalid');
+		if (!form.checkValidity() || !Object.values(state).every(Boolean)) {
+			form.reportValidity();
+			return false;
+		}
+		return true;
+	}
+
+	function buildPayload() {
+		if (!form) return {};
+		const data = new FormData(form);
+		const paradigm = String(data.get('paradigm'));
+		const date = String(data.get('birth_date'));
+		const time = String(data.get('birth_time'));
+		const timezone = String(data.get('timezone_offset'));
+		return {
+			paradigm,
+			primary_axis:
+				paradigm === 'dual' ? String(data.get('primary_axis')) : paradigm === 'blind' ? 'blind' : 'ziping',
+			gender: data.get('gender'),
+			birth_datetime: `${date}T${time}:00${timezone}`,
+			birthplace: String(data.get('birthplace')).trim(),
+			current_age: Number(data.get('current_age')),
+			solar_time_status: data.get('solar_time_status'),
+			known_events: getEvents(),
+			analysis_areas: selectedTopics().map((input) => input.value),
+			question: String(data.get('question') ?? '').trim() || null,
+			depth: data.get('depth'),
+		};
+	}
+
+	function showResult(state: 'loading' | 'error' | 'report') {
+		if (!resultSection || !loadingState || !errorState || !reportState) return;
+		resultSection.hidden = false;
+		loadingState.hidden = state !== 'loading';
+		errorState.hidden = state !== 'error';
+		reportState.hidden = state !== 'report';
+		resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	}
+
+	function showError(message: string, issues: unknown[] = []) {
+		const summary = document.querySelector<HTMLElement>('.error-summary');
+		const list = document.querySelector<HTMLUListElement>('.error-list');
+		if (summary) summary.textContent = message;
+		if (list) {
+			list.innerHTML = issues
+				.map((issue) => {
+					if (typeof issue === 'string') return `<li>${escapeHtml(issue)}</li>`;
+					const item = issue as Record<string, unknown>;
+					return `<li><strong>${escapeHtml(item.field ?? item.loc ?? '信息')}</strong>${escapeHtml(item.message ?? item.msg ?? item.detail ?? '')}</li>`;
+				})
+				.join('');
+			list.hidden = issues.length === 0;
+		}
+		showResult('error');
+	}
+
+	function renderReport(payload: Record<string, any>) {
+		const report = payload.final_report ?? payload.report ?? payload;
+		const summaryBox = document.querySelector<HTMLElement>('.report-summary');
+		const findingsBox = document.querySelector<HTMLElement>('.report-findings');
+		const adviceBox = document.querySelector<HTMLElement>('.report-advice');
+		const raw = document.querySelector<HTMLElement>('.raw-response pre');
+
+		const paradigm = report.primary_paradigm ?? report.primary_axis ?? payload.primary_axis ?? '已声明';
+		const summary =
+			report.summary ??
+			report.overall_assessment ??
+			report.overview ??
+			(typeof report.report === 'string' ? report.report : null);
+		const findings = report.approved_findings ?? report.findings ?? report.focus_areas ?? payload.approved_findings ?? [];
+		const advice = report.advice ?? payload.advice ?? [];
+		const quality = report.quality ?? payload.quality;
+
+		if (summaryBox) {
+			summaryBox.innerHTML = `
+				<div class="summary-label"><span>本次主轴</span><strong>${escapeHtml(paradigm)}</strong></div>
+				<div><h3>命局总评</h3><p>${escapeHtml(summary ?? '报告已生成。请在下方查看完整结构化数据。')}</p></div>
+				${quality ? `<div class="quality-score"><small>质量评分</small><strong>${escapeHtml(quality.total_score ?? quality.score ?? '通过')}</strong></div>` : ''}
+			`;
+		}
+
+		if (findingsBox) {
+			const list = Array.isArray(findings) ? findings : Object.values(findings ?? {});
+			findingsBox.innerHTML =
+				list.length > 0
+					? `<h3>重点发现</h3><div class="finding-grid">${list
+							.map((finding: any) => {
+								const claim = finding.claim ?? finding.summary ?? finding.content ?? String(finding);
+								const evidence = finding.chart_evidence ?? finding.evidence ?? [];
+								return `<article><div><span>${escapeHtml(finding.category ?? '分析')}</span><em>${escapeHtml(finding.confidence ?? '已验证')}</em></div><p>${escapeHtml(claim)}</p>${Array.isArray(evidence) && evidence.length ? `<small>依据：${escapeHtml(evidence.join(' · '))}</small>` : ''}</article>`;
+							})
+							.join('')}</div>`
+					: '';
+		}
+
+		if (adviceBox) {
+			const list = Array.isArray(advice) ? advice : [];
+			adviceBox.innerHTML = list.length
+				? `<h3>行动建议</h3><ol>${list.map((item: any) => `<li>${escapeHtml(item.advice ?? item.content ?? item)}</li>`).join('')}</ol>`
+				: '';
+		}
+		if (raw) raw.textContent = JSON.stringify(payload, null, 2);
+		showResult('report');
+	}
+
+	document.querySelectorAll<HTMLInputElement>('input[name="paradigm"]').forEach((input) => {
+		input.addEventListener('change', updateParadigm);
+	});
+
+	addEventButton?.addEventListener('click', () => {
+		eventsList?.append(createEventRow());
+		updateEvents();
+	});
+
+	eventsList?.addEventListener('click', (event) => {
+		const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.remove-event');
+		if (!button || eventRows().length <= 3) return;
+		button.closest('.event-row')?.remove();
+		updateEvents();
+	});
+
+	eventsList?.addEventListener('input', updateProgress);
+	eventsList?.addEventListener('change', updateProgress);
+	topicInputs.forEach((input) => input.addEventListener('change', () => updateTopics(input)));
+	textarea?.addEventListener('input', () => {
+		if (textareaCount) textareaCount.textContent = String(textarea.value.length);
+	});
+	form?.addEventListener('input', updateProgress);
+	form?.addEventListener('change', updateProgress);
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		if (!validateForm()) return;
+
+		showResult('loading');
+		const messages = ['正在校验输入区…', '正在建立并验算四柱…', '正在执行独立范式推演…', '正在完成防火墙与质量控制…'];
+		const messageElement = document.querySelector<HTMLElement>('.loading-message');
+		const loadingSteps = [...document.querySelectorAll<HTMLElement>('.loading-steps span')];
+		let messageIndex = 0;
+		const loadingTimer = window.setInterval(() => {
+			messageIndex = Math.min(messageIndex + 1, messages.length - 1);
+			if (messageElement) messageElement.textContent = messages[messageIndex];
+			loadingSteps.forEach((step, index) => step.classList.toggle('active', index <= messageIndex));
+		}, 1400);
+
+		try {
+			const response = await fetch(form.dataset.endpoint || '/api/readings', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+				body: JSON.stringify(buildPayload()),
+			});
+			const payload = await response.json().catch(() => ({}));
+			window.clearInterval(loadingTimer);
+
+			if (!response.ok || ['needs_input', 'chart_failed', 'reasoning_failed', 'quality_failed'].includes(payload.status)) {
+				showError(
+					payload.message ??
+						payload.detail ??
+						(response.status === 404
+							? '分析 API 尚未启动。请启动后端服务，或通过 PUBLIC_API_BASE_URL 配置它的地址。'
+							: '服务暂时无法生成本次分析，请检查信息后重试。'),
+					payload.issues ?? payload.input_issues ?? (Array.isArray(payload.detail) ? payload.detail : []),
+				);
+				return;
+			}
+			renderReport(payload);
+		} catch {
+			window.clearInterval(loadingTimer);
+			showError(
+				'无法连接分析服务。前端已经就绪，但 API 尚未启动或 PUBLIC_API_BASE_URL 配置不正确。',
+			);
+		}
+	});
+
+	document.querySelector('.back-to-form')?.addEventListener('click', () => {
+		if (resultSection) resultSection.hidden = true;
+		document.querySelector('.reading-section')?.scrollIntoView({ behavior: 'smooth' });
+	});
+
+	document.querySelector('.new-reading')?.addEventListener('click', () => {
+		if (resultSection) resultSection.hidden = true;
+		form?.reset();
+		eventRows().slice(3).forEach((row) => row.remove());
+		updateParadigm();
+		updateEvents();
+		updateTopics();
+		if (textareaCount) textareaCount.textContent = '0';
+		document.querySelector('.reading-section')?.scrollIntoView({ behavior: 'smooth' });
+	});
+
+	updateParadigm();
+	updateEvents();
+	updateTopics();
+</script>
+
+<style>
+	.page-shell {
+		overflow: hidden;
+	}
+
+	.site-header,
+	.hero,
+	.metrics,
+	.method-section,
+	.reading-section,
+	.result-section,
+	footer {
+		width: min(1180px, calc(100% - 48px));
+		margin-inline: auto;
+	}
+
+	.site-header {
+		height: 92px;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.brand {
+		width: max-content;
+		display: flex;
+		align-items: center;
+		gap: 11px;
+		text-decoration: none;
+	}
+
+	.brand-mark {
+		width: 42px;
+		aspect-ratio: 1;
+		display: grid;
+		place-items: center;
+		color: var(--paper);
+		background: var(--jade);
+		border-radius: 50%;
+		position: relative;
+	}
+
+	.brand-mark::before,
+	.brand-mark::after {
+		content: '';
+		position: absolute;
+		inset: 4px;
+		border: 1px solid rgba(255, 255, 255, 0.24);
+		border-radius: 50%;
+	}
+
+	.brand-mark::after {
+		inset: -3px;
+		border-color: rgba(35, 76, 66, 0.22);
+	}
+
+	.brand-mark span {
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 20px;
+	}
+
+	.brand-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.brand-copy strong {
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 18px;
+		letter-spacing: 0.16em;
+	}
+
+	.brand-copy small {
+		color: var(--ink-soft);
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.24em;
+	}
+
+	.site-header nav {
+		display: flex;
+		gap: 36px;
+	}
+
+	.site-header nav a {
+		color: var(--ink-soft);
+		font-size: 13px;
+		text-decoration: none;
+		transition: color 180ms ease;
+	}
+
+	.site-header nav a:hover {
+		color: var(--jade);
+	}
+
+	.header-cta {
+		justify-self: end;
+		padding-bottom: 5px;
+		color: var(--jade);
+		border-bottom: 1px solid currentColor;
+		font-size: 13px;
+		font-weight: 650;
+		text-decoration: none;
+	}
+
+	.header-cta span {
+		margin-left: 12px;
+	}
+
+	.hero {
+		min-height: 680px;
+		padding: 72px 0 80px;
+		display: grid;
+		grid-template-columns: 1.02fr 0.98fr;
+		align-items: center;
+		gap: 48px;
+	}
+
+	.eyebrow {
+		margin: 0 0 20px;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		color: var(--jade);
+		font-size: 11px;
+		font-weight: 750;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow > span {
+		width: 22px;
+		height: 1px;
+		background: currentColor;
+	}
+
+	.eyebrow.light {
+		color: #c7d4cf;
+	}
+
+	.hero h1 {
+		margin: 0;
+		font-family: "Songti SC", "STSong", SimSun, serif;
+		font-size: clamp(52px, 5vw, 74px);
+		font-weight: 500;
+		line-height: 1.18;
+		letter-spacing: -0.04em;
+	}
+
+	.hero h1 span {
+		position: relative;
+		color: var(--vermillion);
+	}
+
+	.hero h1 span::after {
+		content: '';
+		position: absolute;
+		right: 0;
+		bottom: -9px;
+		left: 0;
+		height: 6px;
+		border-top: 1px solid currentColor;
+		border-radius: 50%;
+		transform: rotate(-1.5deg);
+		opacity: 0.7;
+	}
+
+	.hero-lede {
+		max-width: 560px;
+		margin: 32px 0 0;
+		color: var(--ink-soft);
+		font-size: 16px;
+		line-height: 1.9;
+	}
+
+	.hero-actions {
+		margin-top: 36px;
+		display: flex;
+		align-items: center;
+		gap: 28px;
+	}
+
+	.primary-button {
+		min-width: 190px;
+		padding: 17px 18px 17px 24px;
+		display: flex;
+		justify-content: space-between;
+		gap: 32px;
+		color: var(--white);
+		background: var(--jade);
+		border: 1px solid var(--jade);
+		border-radius: 2px;
+		font-size: 13px;
+		font-weight: 650;
+		text-decoration: none;
+		transition:
+			background 180ms ease,
+			transform 180ms ease;
+	}
+
+	.primary-button:hover {
+		background: #183a32;
+		transform: translateY(-2px);
+	}
+
+	.text-link {
+		color: var(--ink-soft);
+		font-size: 12px;
+		text-underline-offset: 5px;
+	}
+
+	.text-link span {
+		margin-left: 5px;
+	}
+
+	.trust-note {
+		margin-top: 44px;
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.trust-note .seal {
+		width: 38px;
+		height: 38px;
+		padding: 3px;
+		display: grid;
+		place-items: center;
+		color: var(--vermillion);
+		border: 1px solid currentColor;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 11px;
+		line-height: 1.15;
+		text-align: center;
+		transform: rotate(-4deg);
+	}
+
+	.trust-note p {
+		margin: 0;
+		color: var(--ink-soft);
+		font-size: 11px;
+		line-height: 1.6;
+	}
+
+	.trust-note strong {
+		color: var(--ink);
+		font-size: 12px;
+	}
+
+	.hero-visual {
+		min-height: 530px;
+		position: relative;
+		display: grid;
+		place-items: center;
+	}
+
+	.hero-visual::before {
+		content: '';
+		width: 420px;
+		height: 420px;
+		position: absolute;
+		background: rgba(35, 76, 66, 0.055);
+		border-radius: 50%;
+		filter: blur(2px);
+	}
+
+	.celestial-disc {
+		width: 352px;
+		aspect-ratio: 1;
+		position: relative;
+		display: grid;
+		place-items: center;
+		background:
+			radial-gradient(circle, transparent 26%, rgba(35, 76, 66, 0.08) 26.3% 26.7%, transparent 27%),
+			radial-gradient(circle, transparent 45%, rgba(35, 76, 66, 0.16) 45.3% 45.7%, transparent 46%),
+			var(--paper-deep);
+		border: 1px solid rgba(35, 76, 66, 0.3);
+		border-radius: 50%;
+		box-shadow:
+			inset 0 0 0 9px var(--paper),
+			inset 0 0 0 10px rgba(35, 76, 66, 0.18),
+			0 30px 80px rgba(35, 76, 66, 0.14);
+	}
+
+	.celestial-disc::before,
+	.celestial-disc::after {
+		content: '';
+		position: absolute;
+		inset: 18px 50%;
+		width: 1px;
+		background: rgba(35, 76, 66, 0.12);
+	}
+
+	.celestial-disc::after {
+		transform: rotate(90deg);
+	}
+
+	.disc-characters {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		animation: slow-turn 90s linear infinite;
+	}
+
+	.disc-characters span {
+		position: absolute;
+		top: 17px;
+		left: calc(50% - 12px);
+		width: 24px;
+		height: calc(50% - 17px);
+		color: var(--jade);
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 14px;
+		font-weight: 600;
+		text-align: center;
+		transform-origin: 50% 100%;
+	}
+
+	.disc-characters span:nth-child(2) { transform: rotate(30deg); }
+	.disc-characters span:nth-child(3) { transform: rotate(60deg); }
+	.disc-characters span:nth-child(4) { transform: rotate(90deg); }
+	.disc-characters span:nth-child(5) { transform: rotate(120deg); }
+	.disc-characters span:nth-child(6) { transform: rotate(150deg); }
+	.disc-characters span:nth-child(7) { transform: rotate(180deg); }
+	.disc-characters span:nth-child(8) { transform: rotate(210deg); }
+	.disc-characters span:nth-child(9) { transform: rotate(240deg); }
+	.disc-characters span:nth-child(10) { transform: rotate(270deg); }
+	.disc-characters span:nth-child(11) { transform: rotate(300deg); }
+	.disc-characters span:nth-child(12) { transform: rotate(330deg); }
+
+	.disc-center {
+		width: 146px;
+		aspect-ratio: 1;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		color: var(--white);
+		background: var(--jade);
+		border-radius: 50%;
+		box-shadow: 0 12px 30px rgba(35, 76, 66, 0.24);
+	}
+
+	.disc-center small {
+		font-size: 9px;
+		letter-spacing: 0.2em;
+	}
+
+	.disc-center strong {
+		margin: 2px 0 -2px;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 58px;
+		font-weight: 400;
+		line-height: 1;
+	}
+
+	.disc-center span {
+		color: #bdccc6;
+		font-size: 9px;
+		letter-spacing: 0.15em;
+	}
+
+	.orbit {
+		position: absolute;
+		border: 1px solid rgba(35, 76, 66, 0.13);
+		border-radius: 50%;
+	}
+
+	.orbit-one {
+		width: 452px;
+		height: 452px;
+	}
+
+	.orbit-two {
+		width: 500px;
+		height: 330px;
+		transform: rotate(-28deg);
+	}
+
+	.floating-card {
+		width: 184px;
+		padding: 15px;
+		position: absolute;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 13px;
+		background: rgba(251, 250, 246, 0.92);
+		border: 1px solid rgba(35, 76, 66, 0.16);
+		box-shadow: 0 14px 34px rgba(35, 76, 66, 0.11);
+		backdrop-filter: blur(10px);
+	}
+
+	.floating-card .card-index {
+		width: 30px;
+		height: 30px;
+		display: grid;
+		place-items: center;
+		color: var(--vermillion);
+		border: 1px solid rgba(185, 74, 51, 0.4);
+		border-radius: 50%;
+		font-family: Georgia, serif;
+		font-size: 10px;
+	}
+
+	.floating-card div {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+	}
+
+	.floating-card strong {
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 14px;
+	}
+
+	.floating-card small {
+		color: var(--ink-soft);
+		font-size: 9px;
+	}
+
+	.card-ziping {
+		top: 96px;
+		right: -8px;
+	}
+
+	.card-blind {
+		bottom: 100px;
+		left: -2px;
+	}
+
+	.visual-caption {
+		position: absolute;
+		bottom: 20px;
+		margin: 0;
+		color: var(--ink-soft);
+		font-size: 10px;
+		letter-spacing: 0.13em;
+	}
+
+	@keyframes slow-turn {
+		to { transform: rotate(360deg); }
+	}
+
+	.metrics {
+		padding: 31px 0;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.metrics div {
+		padding: 0 32px;
+		display: flex;
+		align-items: baseline;
+		gap: 13px;
+		border-right: 1px solid var(--line);
+	}
+
+	.metrics div:first-child { padding-left: 0; }
+	.metrics div:last-child { border-right: 0; }
+
+	.metrics strong {
+		color: var(--jade);
+		font-family: Georgia, serif;
+		font-size: 28px;
+		font-weight: 400;
+	}
+
+	.metrics span {
+		color: var(--ink-soft);
+		font-size: 11px;
+	}
+
+	.method-section {
+		padding: 132px 0 144px;
+	}
+
+	.section-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+	}
+
+	.section-heading h2,
+	.form-intro h2 {
+		margin: 0;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: clamp(38px, 4vw, 52px);
+		font-weight: 500;
+		line-height: 1.25;
+	}
+
+	.method-steps {
+		margin-top: 64px;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		border-top: 1px solid var(--line);
+	}
+
+	.method-steps article {
+		min-height: 285px;
+		padding: 22px 28px 28px;
+		position: relative;
+		border-right: 1px solid var(--line);
+	}
+
+	.method-steps article:first-child { padding-left: 0; }
+	.method-steps article:last-child { border-right: 0; }
+
+	.step-number {
+		color: var(--gold);
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 11px;
+	}
+
+	.step-icon {
+		width: 58px;
+		height: 58px;
+		margin-top: 38px;
+		display: grid;
+		place-items: center;
+		color: var(--jade);
+		border: 1px solid rgba(35, 76, 66, 0.25);
+		border-radius: 50%;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 22px;
+	}
+
+	.method-steps h3 {
+		margin: 24px 0 10px;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 20px;
+		font-weight: 600;
+	}
+
+	.method-steps p {
+		margin: 0;
+		color: var(--ink-soft);
+		font-size: 12px;
+		line-height: 1.8;
+	}
+
+	.reading-section {
+		width: 100%;
+		padding: 104px max(24px, calc((100% - 1180px) / 2)) 120px;
+		color: #e8ece9;
+		background:
+			radial-gradient(circle at 90% 5%, rgba(180, 138, 69, 0.1), transparent 28%),
+			linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+			#183a32;
+		background-size: auto, 32px 32px, 32px 32px, auto;
+	}
+
+	.form-intro {
+		width: min(1180px, 100%);
+		margin: 0 auto 54px;
+		display: flex;
+		justify-content: space-between;
+		align-items: end;
+	}
+
+	.form-intro > p {
+		max-width: 370px;
+		margin: 0 0 5px;
+		color: #aebdb7;
+		font-size: 12px;
+		line-height: 1.8;
+	}
+
+	.form-intro b,
+	.block-heading h3 b,
+	.depth-field legend b {
+		color: #dc876f;
+	}
+
+	.reading-form {
+		width: min(1180px, 100%);
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+		align-items: start;
+		gap: 32px;
+	}
+
+	.form-main {
+		background: var(--white);
+		color: var(--ink);
+		box-shadow: var(--shadow);
+	}
+
+	.form-block {
+		padding: 42px 46px 48px;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.form-block:last-child {
+		border-bottom: 0;
+	}
+
+	.block-heading {
+		margin-bottom: 30px;
+		display: flex;
+		gap: 18px;
+	}
+
+	.block-heading > span {
+		flex: 0 0 28px;
+		padding-top: 4px;
+		color: var(--vermillion);
+		font-family: Georgia, serif;
+		font-size: 11px;
+	}
+
+	.block-heading h3 {
+		margin: 0;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 22px;
+		font-weight: 600;
+	}
+
+	.block-heading p {
+		margin: 7px 0 0;
+		color: var(--ink-soft);
+		font-size: 11px;
+		line-height: 1.7;
+	}
+
+	.paradigm-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px;
+	}
+
+	.choice-card {
+		cursor: pointer;
+	}
+
+	.choice-card > input,
+	.topic-chip > input,
+	.depth-field input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.choice-content {
+		min-height: 172px;
+		padding: 20px;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		background: #f4f2ec;
+		border: 1px solid transparent;
+		transition:
+			border-color 160ms ease,
+			background 160ms ease;
+	}
+
+	.choice-card > input:checked + .choice-content {
+		background: #edf2ef;
+		border-color: var(--jade);
+	}
+
+	.choice-card > input:focus-visible + .choice-content,
+	.topic-chip > input:focus-visible + span,
+	.depth-field input:focus-visible + span {
+		outline: 2px solid var(--vermillion);
+		outline-offset: 2px;
+	}
+
+	.choice-top {
+		min-height: 26px;
+		display: flex;
+		align-items: start;
+		justify-content: space-between;
+	}
+
+	.choice-top i {
+		color: var(--vermillion);
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 12px;
+		font-style: normal;
+		letter-spacing: 0.12em;
+	}
+
+	.choice-top em {
+		padding: 3px 6px;
+		color: var(--jade);
+		background: var(--jade-light);
+		font-size: 8px;
+		font-style: normal;
+	}
+
+	.choice-content > strong {
+		margin-top: 16px;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 15px;
+	}
+
+	.choice-content > small {
+		margin-top: 8px;
+		color: var(--ink-soft);
+		font-size: 10px;
+		line-height: 1.65;
+	}
+
+	.choice-check {
+		width: 19px;
+		height: 19px;
+		position: absolute;
+		right: 15px;
+		bottom: 14px;
+		display: none;
+		place-items: center;
+		color: var(--white);
+		background: var(--jade);
+		border-radius: 50%;
+		font-size: 10px;
+	}
+
+	.choice-card > input:checked + .choice-content .choice-check {
+		display: grid;
+	}
+
+	.dual-primary {
+		margin-top: 14px;
+		padding: 13px 16px;
+		background: #edf2ef;
+		border-left: 2px solid var(--jade);
+		font-size: 11px;
+	}
+
+	.dual-primary > span {
+		margin-right: 24px;
+		color: var(--ink-soft);
+	}
+
+	.dual-primary label {
+		margin-right: 16px;
+		cursor: pointer;
+	}
+
+	.field-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px 18px;
+	}
+
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+	}
+
+	.field > span,
+	.depth-field legend {
+		color: #3c4945;
+		font-size: 10px;
+		font-weight: 650;
+		letter-spacing: 0.04em;
+	}
+
+	.field > span small {
+		margin-left: 4px;
+		color: #909894;
+		font-weight: 400;
+	}
+
+	.field input,
+	.field select,
+	.field textarea,
+	.event-row input,
+	.event-row select {
+		width: 100%;
+		color: var(--ink);
+		background: #f3f1ec;
+		border: 1px solid transparent;
+		border-radius: 0;
+		outline: 0;
+		transition:
+			border-color 150ms ease,
+			background 150ms ease;
+	}
+
+	.field input,
+	.field select {
+		height: 47px;
+		padding: 0 14px;
+	}
+
+	.field select,
+	.event-row select {
+		appearance: none;
+		background-image:
+			linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+			linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+		background-position:
+			calc(100% - 16px) 50%,
+			calc(100% - 11px) 50%;
+		background-size: 5px 5px, 5px 5px;
+		background-repeat: no-repeat;
+	}
+
+	.field input:focus,
+	.field select:focus,
+	.field textarea:focus,
+	.event-row input:focus,
+	.event-row select:focus {
+		background-color: #f9f8f4;
+		border-color: var(--jade);
+	}
+
+	.field-wide {
+		grid-column: span 1;
+	}
+
+	.field-note {
+		margin: 18px 0 0;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: #7a8580;
+		font-size: 9px;
+		line-height: 1.5;
+	}
+
+	.field-note span {
+		width: 16px;
+		height: 16px;
+		display: grid;
+		place-items: center;
+		border: 1px solid #9ba39f;
+		border-radius: 50%;
+		font-family: Georgia, serif;
+		font-size: 9px;
+	}
+
+	.events-list {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+	}
+
+	.event-row {
+		display: grid;
+		grid-template-columns: 27px 92px 120px minmax(0, 1fr) 28px;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.event-number {
+		color: var(--gold);
+		font-family: Georgia, serif;
+		font-size: 10px;
+	}
+
+	.event-row input,
+	.event-row select {
+		height: 44px;
+		padding: 0 11px;
+		font-size: 11px;
+	}
+
+	.event-row input::placeholder {
+		color: #979f9b;
+	}
+
+	.remove-event {
+		width: 27px;
+		height: 27px;
+		padding: 0;
+		color: #8d9591;
+		background: transparent;
+		border: 0;
+		font-size: 20px;
+		cursor: pointer;
+	}
+
+	.remove-event:disabled {
+		opacity: 0.2;
+		cursor: not-allowed;
+	}
+
+	.event-actions {
+		margin: 18px 0 0 35px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.add-event {
+		padding: 0;
+		color: var(--jade);
+		background: transparent;
+		border: 0;
+		font-size: 10px;
+		font-weight: 650;
+		cursor: pointer;
+	}
+
+	.add-event span {
+		margin-right: 4px;
+		font-size: 14px;
+	}
+
+	.event-requirement {
+		color: #8a938f;
+		font-size: 9px;
+	}
+
+	.event-requirement.invalid {
+		color: var(--vermillion);
+		font-weight: 650;
+	}
+
+	.topic-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 9px;
+	}
+
+	.topic-chip {
+		cursor: pointer;
+	}
+
+	.topic-chip > span {
+		height: 42px;
+		padding: 0 12px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background: #f3f1ec;
+		border: 1px solid transparent;
+		font-size: 11px;
+		transition:
+			border-color 150ms ease,
+			background 150ms ease;
+	}
+
+	.topic-chip i {
+		display: none;
+		color: var(--jade);
+		font-style: normal;
+	}
+
+	.topic-chip > input:checked + span {
+		color: var(--jade);
+		background: #edf2ef;
+		border-color: var(--jade);
+		font-weight: 650;
+	}
+
+	.topic-chip > input:checked + span i {
+		display: block;
+	}
+
+	.topic-meta {
+		min-height: 30px;
+		padding-top: 10px;
+		display: flex;
+		justify-content: space-between;
+		font-size: 9px;
+	}
+
+	.topic-count {
+		color: #858e8a;
+	}
+
+	.topic-error {
+		color: var(--vermillion);
+	}
+
+	.question-field {
+		margin-top: 20px;
+		position: relative;
+	}
+
+	.field textarea {
+		padding: 14px;
+		resize: vertical;
+		line-height: 1.7;
+	}
+
+	.question-field em {
+		position: absolute;
+		right: 10px;
+		bottom: 9px;
+		color: #9da4a0;
+		font-size: 8px;
+		font-style: normal;
+	}
+
+	.depth-field {
+		margin: 26px 0 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.depth-field legend {
+		margin-bottom: 11px;
+	}
+
+	.depth-field label {
+		width: calc(50% - 5px);
+		display: inline-block;
+		cursor: pointer;
+	}
+
+	.depth-field label + label {
+		margin-left: 6px;
+	}
+
+	.depth-field label > span {
+		padding: 14px 16px;
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		background: #f3f1ec;
+		border: 1px solid transparent;
+	}
+
+	.depth-field input:checked + span {
+		background: #edf2ef;
+		border-color: var(--jade);
+	}
+
+	.depth-field strong {
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 13px;
+	}
+
+	.depth-field small {
+		color: var(--ink-soft);
+		font-size: 9px;
+	}
+
+	.form-aside {
+		position: sticky;
+		top: 24px;
+	}
+
+	.aside-card {
+		padding: 30px 28px 26px;
+		color: var(--ink);
+		background: var(--paper);
+		box-shadow: var(--shadow);
+	}
+
+	.aside-kicker {
+		margin: 0 0 8px;
+		color: var(--vermillion);
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+	}
+
+	.aside-card h3 {
+		margin: 0;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 23px;
+		font-weight: 600;
+	}
+
+	.progress-track {
+		height: 2px;
+		margin-top: 22px;
+		background: rgba(35, 76, 66, 0.12);
+	}
+
+	.progress-track span {
+		width: 0;
+		height: 100%;
+		display: block;
+		background: var(--vermillion);
+		transition: width 250ms ease;
+	}
+
+	.progress-copy {
+		margin: 8px 0 0;
+		color: var(--ink-soft);
+		font-size: 9px;
+	}
+
+	.progress-copy strong {
+		color: var(--vermillion);
+		font-family: Georgia, serif;
+		font-size: 16px;
+		font-weight: 400;
+	}
+
+	.checklist {
+		margin: 22px 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px 8px;
+		list-style: none;
+	}
+
+	.checklist li {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		color: #8b948f;
+		font-size: 9px;
+	}
+
+	.checklist li span {
+		width: 15px;
+		height: 15px;
+		display: grid;
+		place-items: center;
+		border: 1px solid #b9bfbc;
+		border-radius: 50%;
+		font-size: 8px;
+	}
+
+	.checklist li.done {
+		color: var(--jade);
+		font-weight: 650;
+	}
+
+	.checklist li.done span {
+		color: var(--white);
+		background: var(--jade);
+		border-color: var(--jade);
+	}
+
+	.privacy-note {
+		margin-top: 26px;
+		padding: 14px;
+		display: flex;
+		gap: 10px;
+		background: #e7e4dc;
+	}
+
+	.privacy-note > span {
+		flex: 0 0 25px;
+		height: 25px;
+		display: grid;
+		place-items: center;
+		color: var(--jade);
+		border: 1px solid rgba(35, 76, 66, 0.35);
+		border-radius: 50%;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 10px;
+	}
+
+	.privacy-note p {
+		margin: 0;
+		color: var(--ink-soft);
+		font-size: 8px;
+		line-height: 1.6;
+	}
+
+	.privacy-note strong {
+		color: var(--ink);
+		font-size: 9px;
+	}
+
+	.consent {
+		margin-top: 20px;
+		display: flex;
+		align-items: start;
+		gap: 8px;
+		color: var(--ink-soft);
+		font-size: 8px;
+		line-height: 1.55;
+		cursor: pointer;
+	}
+
+	.consent input {
+		margin: 2px 0 0;
+		accent-color: var(--jade);
+	}
+
+	.submit-button {
+		width: 100%;
+		margin-top: 20px;
+		padding: 15px 17px;
+		display: flex;
+		justify-content: space-between;
+		color: var(--white);
+		background: var(--vermillion);
+		border: 0;
+		cursor: pointer;
+		transition:
+			background 160ms ease,
+			transform 160ms ease;
+	}
+
+	.submit-button:hover {
+		background: #a23f2b;
+		transform: translateY(-1px);
+	}
+
+	.submit-label {
+		font-size: 11px;
+		font-weight: 650;
+	}
+
+	.submit-hint {
+		margin: 9px 0 0;
+		color: #8a928e;
+		font-size: 8px;
+		text-align: center;
+	}
+
+	.result-section {
+		width: 100%;
+		padding: 110px max(24px, calc((100% - 980px) / 2));
+		background: var(--paper-deep);
+	}
+
+	.result-state {
+		text-align: center;
+	}
+
+	.result-state .eyebrow {
+		justify-content: center;
+	}
+
+	.result-state h2 {
+		margin: 0;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 42px;
+		font-weight: 500;
+	}
+
+	.result-state > p:not(.eyebrow) {
+		max-width: 580px;
+		margin: 18px auto 0;
+		color: var(--ink-soft);
+		font-size: 13px;
+		line-height: 1.8;
+	}
+
+	.loading-disc {
+		width: 92px;
+		height: 92px;
+		margin: 0 auto 30px;
+		display: grid;
+		place-items: center;
+		color: var(--white);
+		background: var(--jade);
+		border: 1px solid var(--jade);
+		border-radius: 50%;
+		box-shadow:
+			0 0 0 8px var(--paper-deep),
+			0 0 0 9px rgba(35, 76, 66, 0.2);
+		animation: pulse 1.8s ease-in-out infinite;
+	}
+
+	.loading-disc span {
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 36px;
+	}
+
+	@keyframes pulse {
+		50% { box-shadow: 0 0 0 16px var(--paper-deep), 0 0 0 17px rgba(35, 76, 66, 0.08); }
+	}
+
+	.loading-steps {
+		max-width: 620px;
+		margin: 40px auto 0;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		border-top: 1px solid var(--line);
+	}
+
+	.loading-steps span {
+		padding-top: 12px;
+		position: relative;
+		color: #9ba29f;
+		font-size: 9px;
+	}
+
+	.loading-steps span::before {
+		content: '';
+		width: 7px;
+		height: 7px;
+		position: absolute;
+		top: -4px;
+		left: calc(50% - 3px);
+		background: #bfc4c1;
+		border-radius: 50%;
+	}
+
+	.loading-steps span.active {
+		color: var(--jade);
+		font-weight: 650;
+	}
+
+	.loading-steps span.active::before {
+		background: var(--vermillion);
+	}
+
+	.result-symbol {
+		width: 68px;
+		height: 68px;
+		margin: 0 auto 24px;
+		display: grid;
+		place-items: center;
+		color: var(--vermillion);
+		border: 1px solid var(--vermillion);
+		border-radius: 50%;
+		font-family: Georgia, serif;
+		font-size: 30px;
+	}
+
+	.error-list {
+		max-width: 620px;
+		margin: 24px auto 0;
+		padding: 18px 24px;
+		background: var(--white);
+		text-align: left;
+		list-style: none;
+	}
+
+	.error-list li {
+		padding: 8px 0;
+		color: var(--ink-soft);
+		border-bottom: 1px solid var(--line);
+		font-size: 11px;
+	}
+
+	.error-list li:last-child { border-bottom: 0; }
+	.error-list strong { margin-right: 8px; color: var(--ink); }
+
+	.back-to-form,
+	.new-reading {
+		margin-top: 28px;
+		padding: 13px 24px;
+		color: var(--white);
+		background: var(--jade);
+		border: 0;
+		font-size: 11px;
+		cursor: pointer;
+	}
+
+	.result-report {
+		max-width: 980px;
+		margin: 0 auto;
+	}
+
+	.report-header {
+		padding: 42px;
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		color: var(--white);
+		background: var(--jade);
+	}
+
+	.report-header h2 {
+		margin: 0;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 40px;
+		font-weight: 500;
+	}
+
+	.report-status {
+		padding: 7px 10px;
+		color: #d3dfda;
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		font-size: 9px;
+	}
+
+	.report-summary,
+	.report-findings,
+	.report-advice,
+	.raw-response {
+		padding: 36px 42px;
+		background: var(--white);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.report-summary {
+		display: grid;
+		grid-template-columns: 120px 1fr auto;
+		align-items: start;
+		gap: 28px;
+	}
+
+	.summary-label {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	.summary-label span,
+	.quality-score small {
+		color: var(--ink-soft);
+		font-size: 9px;
+	}
+
+	.summary-label strong {
+		color: var(--vermillion);
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 17px;
+	}
+
+	.report-summary h3,
+	.report-findings > h3,
+	.report-advice > h3 {
+		margin: 0 0 11px;
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 17px;
+	}
+
+	.report-summary p {
+		margin: 0;
+		color: var(--ink-soft);
+		font-size: 12px;
+		line-height: 1.9;
+		white-space: pre-wrap;
+	}
+
+	.quality-score {
+		min-width: 80px;
+		display: flex;
+		flex-direction: column;
+		text-align: right;
+	}
+
+	.quality-score strong {
+		color: var(--jade);
+		font-family: Georgia, serif;
+		font-size: 25px;
+		font-weight: 400;
+	}
+
+	.finding-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 12px;
+	}
+
+	.finding-grid article {
+		padding: 20px;
+		background: #f2f0ea;
+	}
+
+	.finding-grid article > div {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.finding-grid article span {
+		color: var(--vermillion);
+		font-size: 9px;
+		font-weight: 700;
+	}
+
+	.finding-grid article em {
+		color: var(--jade);
+		font-size: 8px;
+		font-style: normal;
+	}
+
+	.finding-grid article p {
+		margin: 12px 0 0;
+		font-size: 12px;
+		line-height: 1.7;
+	}
+
+	.finding-grid article small {
+		margin-top: 10px;
+		display: block;
+		color: var(--ink-soft);
+		font-size: 8px;
+		line-height: 1.5;
+	}
+
+	.report-advice ol {
+		margin: 0;
+		padding-left: 20px;
+		color: var(--ink-soft);
+		font-size: 11px;
+		line-height: 1.9;
+	}
+
+	.raw-response {
+		margin: 0;
+	}
+
+	.raw-response summary {
+		color: var(--jade);
+		font-size: 10px;
+		font-weight: 650;
+		cursor: pointer;
+	}
+
+	.raw-response pre {
+		max-height: 420px;
+		margin: 18px 0 0;
+		padding: 18px;
+		overflow: auto;
+		color: #d9e1de;
+		background: #172923;
+		font-size: 10px;
+		line-height: 1.6;
+	}
+
+	footer {
+		min-height: 180px;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		border-top: 1px solid var(--line);
+	}
+
+	footer > p {
+		margin: 0;
+		color: var(--ink-soft);
+		font-family: "Songti SC", SimSun, serif;
+		font-size: 12px;
+	}
+
+	footer > span {
+		justify-self: end;
+		color: #89918d;
+		font-size: 9px;
+	}
+
+	.sr-only {
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		position: absolute;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		* {
+			scroll-behavior: auto !important;
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+		}
+	}
+
+	@media (max-width: 980px) {
+		.site-header,
+		.hero,
+		.metrics,
+		.method-section,
+		footer {
+			width: min(100% - 32px, 760px);
+		}
+
+		.hero {
+			grid-template-columns: 1fr;
+			padding-top: 64px;
+		}
+
+		.hero-copy {
+			max-width: 680px;
+		}
+
+		.hero-visual {
+			margin-top: 10px;
+		}
+
+		.metrics {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 22px 0;
+		}
+
+		.metrics div:nth-child(2) { border-right: 0; }
+		.metrics div:nth-child(3) { padding-left: 0; }
+
+		.method-steps {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.method-steps article:nth-child(2) { border-right: 0; }
+		.method-steps article:nth-child(3),
+		.method-steps article:nth-child(4) { border-top: 1px solid var(--line); }
+		.method-steps article:nth-child(3) { padding-left: 0; }
+
+		.reading-form {
+			grid-template-columns: 1fr;
+			max-width: 760px;
+		}
+
+		.form-intro {
+			max-width: 760px;
+		}
+
+		.form-aside {
+			position: static;
+		}
+
+		.checklist {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+
+	@media (max-width: 680px) {
+		.site-header {
+			height: 78px;
+			grid-template-columns: 1fr auto;
+		}
+
+		.site-header nav {
+			display: none;
+		}
+
+		.header-cta {
+			font-size: 11px;
+		}
+
+		.brand-copy strong {
+			font-size: 16px;
+		}
+
+		.hero {
+			min-height: auto;
+			padding: 54px 0 70px;
+		}
+
+		.hero h1 {
+			font-size: clamp(42px, 13vw, 58px);
+		}
+
+		.hero-lede {
+			font-size: 14px;
+		}
+
+		.hero-actions {
+			align-items: start;
+			flex-direction: column;
+			gap: 20px;
+		}
+
+		.hero-visual {
+			min-height: 440px;
+			margin-top: 24px;
+			transform: scale(0.82);
+		}
+
+		.metrics {
+			padding: 24px 0;
+		}
+
+		.metrics div {
+			padding: 0 14px;
+			flex-direction: column;
+			gap: 2px;
+		}
+
+		.metrics strong {
+			font-size: 24px;
+		}
+
+		.method-section {
+			padding: 90px 0;
+		}
+
+		.method-steps {
+			grid-template-columns: 1fr;
+		}
+
+		.method-steps article,
+		.method-steps article:first-child,
+		.method-steps article:nth-child(3) {
+			min-height: 0;
+			padding: 28px 0;
+			border-top: 1px solid var(--line);
+			border-right: 0;
+		}
+
+		.method-steps article:first-child {
+			border-top: 0;
+		}
+
+		.step-icon {
+			margin-top: 20px;
+		}
+
+		.reading-section {
+			padding-top: 80px;
+			padding-bottom: 80px;
+		}
+
+		.form-intro {
+			align-items: start;
+			flex-direction: column;
+			gap: 18px;
+		}
+
+		.form-block {
+			padding: 32px 20px 38px;
+		}
+
+		.paradigm-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.choice-content {
+			min-height: 138px;
+		}
+
+		.field-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.event-row {
+			padding-bottom: 10px;
+			grid-template-columns: 24px 1fr 1fr 24px;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.event-description {
+			grid-column: 2 / 4;
+		}
+
+		.remove-event {
+			grid-column: 4;
+			grid-row: 1;
+		}
+
+		.event-actions {
+			margin-left: 0;
+			align-items: start;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.topic-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.checklist {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.result-section {
+			padding-top: 80px;
+			padding-bottom: 80px;
+		}
+
+		.loading-steps {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 24px 0;
+			border-top: 0;
+		}
+
+		.loading-steps span {
+			border-top: 1px solid var(--line);
+		}
+
+		.report-header {
+			padding: 30px 24px;
+			align-items: start;
+			flex-direction: column;
+			gap: 20px;
+		}
+
+		.report-header h2 {
+			font-size: 32px;
+		}
+
+		.report-summary,
+		.report-findings,
+		.report-advice,
+		.raw-response {
+			padding: 28px 24px;
+		}
+
+		.report-summary {
+			grid-template-columns: 1fr;
+		}
+
+		.quality-score {
+			text-align: left;
+		}
+
+		.finding-grid {
+			grid-template-columns: 1fr;
+		}
+
+		footer {
+			padding: 36px 0;
+			grid-template-columns: 1fr;
+			gap: 22px;
+		}
+
+		footer > span {
+			justify-self: start;
+		}
+	}
+
+	@media (max-width: 440px) {
+		.site-header,
+		.hero,
+		.metrics,
+		.method-section,
+		footer {
+			width: calc(100% - 24px);
+		}
+
+		.header-cta {
+			display: none;
+		}
+
+		.site-header {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-visual {
+			margin-inline: -70px;
+		}
+
+		.topic-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.depth-field label {
+			width: 100%;
+		}
+
+		.depth-field label + label {
+			margin: 8px 0 0;
+		}
+	}
+</style>

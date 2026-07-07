@@ -1,0 +1,28 @@
+AGENTS.md
+.env
+.conda
+.venv
+.vscode
+.rsyncignore
+.codex
+uv.lock
+.ruff_cache/
+Reference_materials/
+logs/
+
+
+# Python bytecode / caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.DS_Store
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Runtime SQLite databases
+*.db
