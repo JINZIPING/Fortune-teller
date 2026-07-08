@@ -23,7 +23,7 @@ def valid_payload() -> dict:
         "primary_axis": "ziping",
         "gender": "female",
         "birth_datetime": "1990-01-01T12:30:00+08:00",
-        "birthplace": "Singapore",
+        "birthplace": "浙江",
         "current_age": 36,
         "solar_time_status": "uncorrected",
         "known_events": [
@@ -52,6 +52,7 @@ def test_reading_completed_for_valid_payload() -> None:
     payload = response.json()
     assert payload["status"] == "completed"
     assert payload["primary_axis"] == "ziping"
+    assert payload["chart_contexts"]["ziping"]["chart"]["day"]["gan"] == "丙"
     assert payload["approved_findings"]
 
 
@@ -79,3 +80,15 @@ def test_reading_rejects_wrong_access_password(monkeypatch: pytest.MonkeyPatch) 
 
     assert response.status_code == 401
     assert response.json()["detail"] == "访问码不正确"
+
+
+def test_ziping_requires_supported_china_province() -> None:
+    payload = valid_payload()
+    payload["birthplace"] = "Singapore"
+
+    response = client.post("/api/readings", json=payload)
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "needs_input"
+    assert body["input_issues"][0]["field"] == "birthplace"

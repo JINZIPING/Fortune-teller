@@ -20,6 +20,43 @@ const topics = [
 ];
 
 const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚姻感情', '财运', '其他'];
+
+const provinces = [
+	'北京',
+	'天津',
+	'河北',
+	'山西',
+	'内蒙古',
+	'辽宁',
+	'吉林',
+	'黑龙江',
+	'上海',
+	'江苏',
+	'浙江',
+	'安徽',
+	'福建',
+	'江西',
+	'山东',
+	'河南',
+	'湖北',
+	'湖南',
+	'广东',
+	'广西',
+	'海南',
+	'重庆',
+	'四川',
+	'贵州',
+	'云南',
+	'西藏',
+	'陕西',
+	'甘肃',
+	'青海',
+	'宁夏',
+	'新疆',
+	'香港',
+	'澳门',
+	'台湾',
+];
 ---
 
 <Layout>
@@ -196,7 +233,7 @@ const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚�
 								<span>02</span>
 								<div>
 									<h3 id="birth-heading">命主信息 <b>*</b></h3>
-									<p>出生时辰请按出生地当地钟表时间填写；出生城市用于校准时区与真太阳时。</p>
+									<p>出生时辰请按中国标准时间填写；系统会按省份/地区自动取参考经度校正真太阳时。</p>
 								</div>
 							</div>
 							<div class="field-grid">
@@ -220,30 +257,12 @@ const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚�
 									<span>当前年龄 <b>*</b></span>
 									<input name="current_age" type="number" min="0" max="130" inputmode="numeric" required />
 								</label>
-								<label class="field">
-									<span>出生地时区 <b>*</b></span>
-									<select name="timezone_offset" required>
-										<option value="">请选择 UTC 时差</option>
-										<option value="-08:00">UTC−08:00</option>
-										<option value="-05:00">UTC−05:00</option>
-										<option value="+00:00">UTC+00:00</option>
-										<option value="+01:00">UTC+01:00</option>
-										<option value="+05:30">UTC+05:30</option>
-										<option value="+07:00">UTC+07:00</option>
-										<option value="+08:00">UTC+08:00</option>
-										<option value="+09:00">UTC+09:00</option>
-										<option value="+10:00">UTC+10:00</option>
-									</select>
-								</label>
 								<label class="field field-wide">
-									<span>出生城市 <b>*</b></span>
-									<input
-										name="birthplace"
-										type="text"
-										placeholder="例如：新加坡，或 中国 · 杭州"
-										autocomplete="address-level2"
-										required
-									/>
+									<span>出生省份 / 地区 <b>*</b></span>
+									<select name="birthplace" required>
+										<option value="">请选择</option>
+										{provinces.map((province) => <option value={province}>{province}</option>)}
+									</select>
 								</label>
 								<label class="field">
 									<span>是否已校正真太阳时 <b>*</b></span>
@@ -257,7 +276,7 @@ const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚�
 							</div>
 							<p class="field-note">
 								<span aria-hidden="true">i</span>
-								如果出生时辰不详，当前完整分析无法可靠验算时柱。MVP 阶段请先确认到分钟级时间。
+								当前按中国标准时间（UTC+08:00）和省会/首府参考经度校正真太阳时；省级近似不等同于出生城市精确经度。
 							</p>
 						</section>
 
@@ -535,7 +554,7 @@ const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚�
 		const categories = new Set(events.map((event) => event.category).filter(Boolean));
 		return {
 			paradigm: Boolean(form.querySelector('input[name="paradigm"]:checked')),
-			birth: ['gender', 'birth_date', 'birth_time', 'current_age', 'timezone_offset', 'birthplace', 'solar_time_status'].every(
+			birth: ['gender', 'birth_date', 'birth_time', 'current_age', 'birthplace', 'solar_time_status'].every(
 				(name) => Boolean(form.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`)?.value),
 			),
 			events:
@@ -583,7 +602,7 @@ const eventCategories = ['事业', '感情', '健康', '学业', '家庭', '婚�
 		const paradigm = String(data.get('paradigm'));
 		const date = String(data.get('birth_date'));
 		const time = String(data.get('birth_time'));
-		const timezone = String(data.get('timezone_offset'));
+		const timezone = '+08:00';
 		return {
 			access_password: String(data.get('access_password') ?? ''),
 			paradigm,

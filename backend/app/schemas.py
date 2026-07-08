@@ -22,6 +22,7 @@ class ReadingRequest(BaseModel):
     gender: Literal["female", "male"]
     birth_datetime: str = Field(min_length=1)
     birthplace: str = Field(min_length=1)
+    birth_longitude: float | None = Field(default=None, ge=-180, le=180)
     current_age: int = Field(ge=0, le=130)
     solar_time_status: SolarTimeStatus
     known_events: list[KnownEvent]
@@ -40,6 +41,62 @@ class ReadingRequest(BaseModel):
 class ValidationIssue(BaseModel):
     field: str
     message: str
+
+
+class ChartPillar(BaseModel):
+    gan: str
+    zhi: str
+    hidden_stems: list[str]
+    ten_god_gan: str
+    ten_god_zhi: list[str]
+
+    @property
+    def gan_zhi(self) -> str:
+        return f"{self.gan}{self.zhi}"
+
+
+class Chart(BaseModel):
+    year: ChartPillar
+    month: ChartPillar
+    day: ChartPillar
+    time: ChartPillar
+
+    @property
+    def pillars(self) -> str:
+        return " ".join([self.year.gan_zhi, self.month.gan_zhi, self.day.gan_zhi, self.time.gan_zhi])
+
+
+class DaYunEntry(BaseModel):
+    index: int
+    gan_zhi: str
+    start_year: int
+    end_year: int
+    start_age: int
+    end_age: int
+
+
+class ChartContext(BaseModel):
+    policy: Literal["true_solar_time", "clock_time"]
+    input_datetime: str
+    calculation_datetime: str
+    birthplace: str
+    chart: Chart
+    da_yun: list[DaYunEntry]
+    current_year_solar: str
+    source: str
+    time_correction: dict
+
+
+class ChartCheck(BaseModel):
+    day_anchor_recalculation: bool
+    expected_day_pillar: str
+    year_month_day_combination: bool
+    solar_term_boundary: dict
+    hour_stem_wu_shu_dun: bool
+    expected_hour_gan: str
+    hidden_stems_valid: bool
+    luck_cycle_count: int
+    passed: bool
 
 
 class Finding(BaseModel):
@@ -74,6 +131,8 @@ class ReadingResponse(BaseModel):
     knowledge_version: str
     primary_axis: PrimaryAxis | None = None
     input_issues: list[ValidationIssue] = []
+    chart_contexts: dict[str, ChartContext] = {}
+    chart_checks: dict[str, ChartCheck] = {}
     approved_findings: list[Finding] = []
     advice: list[Advice] = []
     final_report: dict | None = None
